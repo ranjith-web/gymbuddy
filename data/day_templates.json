@@ -1,0 +1,50 @@
+{
+  "rotation": ["A", "B", "C", "D"],
+  "training_weekdays": ["mon", "tue", "wed", "thu", "fri", "sat"],
+  "weeks_per_month": 4,
+  "prescriptions": {
+    "strength":  { "sets": 4, "reps": "10-12", "rest_sec": "60-90" },
+    "accessory": { "sets": 4, "reps": "12-15", "rest_sec": "45-60" },
+    "core":      { "sets": 4, "reps": "12-15", "hold": "30-45s", "rest_sec": "30-45" },
+    "circuit":   { "sets": 3, "hold": "30s", "rest_sec": "15" },
+    "warmup":    { "sets": 2, "reps": "20", "rest_sec": "45" }
+  },
+  "days": {
+    "A": {
+      "name": "Back + Biceps + Calves",
+      "blocks": [
+        { "block": "back", "prescription": "strength",
+          "slots": ["vertical_pull_bw", "vertical_pull_machine", "horizontal_row", "unilateral_row", "hinge"] },
+        { "block": "biceps", "prescription": "strength", "slots": ["curl", "hammer", "isolation"] },
+        { "block": "calves", "prescription": "accessory", "slots": ["calf_raise"] }
+      ]
+    },
+    "B": {
+      "name": "Shoulders + Abs + Cardio",
+      "blocks": [
+        { "block": "shoulders", "prescription": "strength", "slots": ["press", "lateral", "front", "rear", "traps"] },
+        { "block": "abs", "prescription": "core", "slots": ["lower", "upper", "obliques", "stability"] },
+        { "block": "cardio", "prescription": "circuit", "slots": ["conditioning", "conditioning", "conditioning"] }
+      ]
+    },
+    "C": {
+      "name": "Chest + Triceps + Cardio",
+      "blocks": [
+        { "block": "chest", "prescription": "strength",
+          "slots": ["bodyweight_push", "flat_press", "incline_press", "press_variation", "fly"] },
+        { "block": "triceps", "prescription": "strength", "slots": ["pushdown", "overhead", "extension"] },
+        { "block": "cardio", "prescription": "circuit", "slots": ["conditioning", "conditioning", "conditioning"] }
+      ]
+    },
+    "D": {
+      "name": "Legs + Abs + Forearms",
+      "blocks": [
+        { "block": "legs", "prescription": "warmup", "slots": ["squat_bodyweight"] },
+        { "block": "legs", "prescription": "strength",
+          "slots": ["squat_main", "squat_variation", "quad_isolation", "hinge"] },
+        { "block": "abs", "prescription": "core", "slots": ["lower", "upper", "obliques", "stability"] },
+        { "block": "forearms", "prescription": "accessory", "slots": ["flexion", "extension"] }
+      ]
+    }
+  }
+}
