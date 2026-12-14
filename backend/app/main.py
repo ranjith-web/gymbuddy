@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 
+from app.api import plans, profile
 from app.catalog import get_catalog
 from app.db import init_db
 
@@ -21,6 +22,8 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="GymBuddy API", version="0.1.0", lifespan=lifespan)
+app.include_router(profile.router)
+app.include_router(plans.router)
 
 
 @app.get("/api/health")

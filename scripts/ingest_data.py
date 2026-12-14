@@ -1,4 +1,4 @@
-"""Validate the data files and load the exercise catalog into SQLite.
+"""Validate the data files, load the exercise catalog into SQLite and build the vector index.
 
 Usage (from the repo root):
     uv run --project backend python scripts/ingest_data.py           # validate + load
@@ -38,6 +38,13 @@ def main() -> int:
         with Session(engine) as session:
             n = sync_exercises(session, catalog)
         print(f"Loaded {n} exercises into {engine.url}")
+
+        from app.config import settings
+        from app.rag.index import build_index
+
+        print(f"Embedding exercises with {settings.embedding_model} (first run downloads the model)…")
+        n = build_index(catalog)
+        print(f"Indexed {n} exercises in {settings.chroma_dir}")
     return 0
 
 

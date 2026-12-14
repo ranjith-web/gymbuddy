@@ -6,7 +6,7 @@ from datetime import date, datetime, timezone
 from enum import Enum
 from typing import Any, Optional
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, UniqueConstraint
 from sqlmodel import Field, SQLModel
 
 
@@ -52,9 +52,7 @@ class Measurement(SQLModel, table=True):
     waist_cm: Optional[float] = None
     hip_cm: Optional[float] = None
     neck_cm: Optional[float] = None
-    shoulders_cm: Optional[float] = None
     biceps_cm: Optional[float] = None
-    forearms_cm: Optional[float] = None
     thighs_cm: Optional[float] = None
     calves_cm: Optional[float] = None
     body_fat_pct: Optional[float] = Field(default=None, ge=2, le=70)
@@ -80,6 +78,18 @@ class Workout(SQLModel, table=True):
     template_key: str  # A | B | C | D
     name: str
     completed_at: Optional[datetime] = None
+
+
+class Absence(SQLModel, table=True):
+    """A leave day: no training on this date, so later workouts move forward."""
+
+    __table_args__ = (UniqueConstraint("plan_id", "absent_on"),)
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    plan_id: int = Field(foreign_key="plan.id", index=True)
+    absent_on: date
+    reason: Optional[str] = None
+    created_at: datetime = Field(default_factory=_now)
 
 
 class WorkoutExercise(SQLModel, table=True):

@@ -8,6 +8,9 @@ dependencies = [
     "uvicorn[standard]>=0.30",
     "sqlmodel>=0.0.22",
     "pydantic-settings>=2.4",
+    "anthropic>=2.16.0",
+    "chromadb>=1.5.9",
+    "fastembed>=0.9.1",
 ]
 
 [dependency-groups]
